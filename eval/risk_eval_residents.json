@@ -1,0 +1,11 @@
+{
+  "note": "Ground truth for the early-warning agent eval. RES-0001..0010 were scripted with a realistic pattern of concerning notes (mixed with some normal notes, as real logs would be) — the agent should flag these as Medium or High risk. RES-0011..0020 were scripted with ONLY normal notes — the agent should NOT flag these (None or Low). This is a labeling convenience for testing an LLM agent's pattern recognition, not any claim about real risk factors.",
+  "should_flag": [
+    "RES-0001", "RES-0002", "RES-0003", "RES-0004", "RES-0005",
+    "RES-0006", "RES-0007", "RES-0008", "RES-0009", "RES-0010"
+  ],
+  "should_not_flag": [
+    "RES-0011", "RES-0012", "RES-0013", "RES-0014", "RES-0015",
+    "RES-0016", "RES-0017", "RES-0018", "RES-0019", "RES-0020"
+  ]
+}

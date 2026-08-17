@@ -1,0 +1,107 @@
+[
+  {
+    "id": "q1",
+    "question": "How many caregiver observations were recorded for residents in the Memory Care unit?",
+    "reference_sql": "SELECT COUNT(*) AS obs_count FROM observations_clean o JOIN registry_clean r ON o.resident_id = r.resident_id WHERE r.care_unit = 'Memory Care'",
+    "compare_columns": ["obs_count"],
+    "numeric_tolerance": 0
+  },
+  {
+    "id": "q2",
+    "question": "What is the average sleep hours by care unit?",
+    "reference_sql": "SELECT r.care_unit, ROUND(AVG(v.sleep_hours), 2) AS avg_sleep FROM vitals_clean v JOIN registry_clean r ON v.resident_id = r.resident_id GROUP BY r.care_unit ORDER BY r.care_unit",
+    "compare_columns": ["care_unit"],
+    "numeric_tolerance": 0.5
+  },
+  {
+    "id": "q3",
+    "question": "Which care unit has the most caregiver observations logged?",
+    "reference_sql": "SELECT r.care_unit, COUNT(*) AS obs_count FROM observations_clean o JOIN registry_clean r ON o.resident_id = r.resident_id GROUP BY r.care_unit ORDER BY obs_count DESC LIMIT 1",
+    "compare_columns": ["care_unit"],
+    "numeric_tolerance": 3.0
+  },
+  {
+    "id": "q4",
+    "question": "How many distinct residents have a fall risk score recorded?",
+    "reference_sql": "SELECT COUNT(DISTINCT resident_id) AS residents_with_score FROM vitals_clean WHERE fall_risk_score IS NOT NULL",
+    "compare_columns": ["residents_with_score"],
+    "numeric_tolerance": 0
+  },
+  {
+    "id": "q5",
+    "question": "What is the average heart rate for residents in Skilled Nursing?",
+    "reference_sql": "SELECT ROUND(AVG(v.heart_rate), 1) AS avg_heart_rate FROM vitals_clean v JOIN registry_clean r ON v.resident_id = r.resident_id WHERE r.care_unit = 'Skilled Nursing'",
+    "compare_columns": ["avg_heart_rate"],
+    "numeric_tolerance": 2.0
+  },
+  {
+    "id": "q6",
+    "question": "How many observations were logged during the Night shift?",
+    "reference_sql": "SELECT COUNT(*) AS night_obs FROM observations_clean WHERE shift = 'Night'",
+    "compare_columns": ["night_obs"],
+    "numeric_tolerance": 0
+  },
+  {
+    "id": "q7",
+    "question": "What is the average fall risk score by care unit?",
+    "reference_sql": "SELECT r.care_unit, ROUND(AVG(v.fall_risk_score), 2) AS avg_fall_risk FROM vitals_clean v JOIN registry_clean r ON v.resident_id = r.resident_id WHERE v.fall_risk_score IS NOT NULL GROUP BY r.care_unit ORDER BY r.care_unit",
+    "compare_columns": ["care_unit"],
+    "numeric_tolerance": 1.0
+  },
+  {
+    "id": "q8",
+    "question": "How many residents are in each care unit?",
+    "reference_sql": "SELECT care_unit, COUNT(*) AS resident_count FROM registry_clean GROUP BY care_unit ORDER BY resident_count DESC",
+    "compare_columns": ["care_unit"],
+    "numeric_tolerance": 2.0
+  },
+  {
+    "id": "q9",
+    "question": "How many caregiver observations were logged for residents in Assisted Living?",
+    "reference_sql": "SELECT COUNT(*) AS obs_count FROM observations_clean o JOIN registry_clean r ON o.resident_id = r.resident_id WHERE r.care_unit = 'Assisted Living'",
+    "compare_columns": ["obs_count"],
+    "numeric_tolerance": 0
+  },
+  {
+    "id": "q10",
+    "question": "Which caregiver logged the most observations?",
+    "reference_sql": "SELECT caregiver_id, COUNT(*) AS obs_count FROM observations_clean GROUP BY caregiver_id ORDER BY obs_count DESC LIMIT 1",
+    "compare_columns": ["caregiver_id"],
+    "numeric_tolerance": 2.0
+  },
+  {
+    "id": "q11",
+    "question": "What is the average age of residents by care unit?",
+    "reference_sql": "SELECT care_unit, ROUND(AVG(age), 1) AS avg_age FROM registry_clean GROUP BY care_unit ORDER BY care_unit",
+    "compare_columns": ["care_unit"],
+    "numeric_tolerance": 2.0
+  },
+  {
+    "id": "q12",
+    "question": "How many vitals readings are missing a fall risk score?",
+    "reference_sql": "SELECT COUNT(*) AS missing_score_count FROM vitals_clean WHERE fall_risk_score IS NULL",
+    "compare_columns": ["missing_score_count"],
+    "numeric_tolerance": 0
+  },
+  {
+    "id": "q13",
+    "question": "What is the total number of observations per shift, ordered highest to lowest?",
+    "reference_sql": "SELECT shift, COUNT(*) AS obs_count FROM observations_clean GROUP BY shift ORDER BY obs_count DESC",
+    "compare_columns": ["shift"],
+    "numeric_tolerance": 5.0
+  },
+  {
+    "id": "q14",
+    "question": "How many residents in the Memory Care unit are older than 85?",
+    "reference_sql": "SELECT COUNT(*) AS count_over_85 FROM registry_clean WHERE care_unit = 'Memory Care' AND age > 85",
+    "compare_columns": ["count_over_85"],
+    "numeric_tolerance": 0
+  },
+  {
+    "id": "q15",
+    "question": "What is the average weight in pounds by care unit?",
+    "reference_sql": "SELECT r.care_unit, ROUND(AVG(v.weight_lbs), 1) AS avg_weight FROM vitals_clean v JOIN registry_clean r ON v.resident_id = r.resident_id GROUP BY r.care_unit ORDER BY r.care_unit",
+    "compare_columns": ["care_unit"],
+    "numeric_tolerance": 3.0
+  }
+]
